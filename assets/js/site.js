@@ -284,12 +284,6 @@ document.addEventListener('DOMContentLoaded', function () {
     });
   }
 
-  var signupBtn = document.getElementById('rg-signup');
-  if (signupBtn) signupBtn.addEventListener('click', function () {
-    setLoggedIn(true);
-    try { localStorage.setItem('ic-role', 'Registered User'); } catch (e) {}
-  });
-
   document.querySelectorAll('#signout-link, #signout-link-nav').forEach(function (link) {
     link.addEventListener('click', function () {
       setLoggedIn(false);

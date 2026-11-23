@@ -70,7 +70,8 @@
           </div>
           <p class="lg-otp-note">Code sent to <b id="lg-otp-to"></b>. <button type="button" class="lg-linkbtn" id="lg-resend">Resend OTP</button></p>
         </div>
-        <a class="btn btn-primary block lg-btn" id="lg-otp-verify" href="member-profile.html">Verify &amp; Sign in</a>
+        <p class="lg-hint err" id="lg-otp-err" role="alert" hidden>Enter the 6-digit code to continue.</p>
+        <button type="button" class="btn btn-primary block lg-btn" id="lg-otp-verify">Verify &amp; Sign in</button>
       </div>
 
       <div class="sso-links">
@@ -122,18 +123,46 @@
     if (boxes[0]) { boxes[0].focus(); }
   }
   if (sendBtn) { sendBtn.addEventListener('click', sendOtp); }
-  if (resend) { resend.addEventListener('click', function () { boxes.forEach(function (b) { b.value = ''; }); if (boxes[0]) boxes[0].focus(); }); }
+  [mobile, email].forEach(function (f) {
+    if (f) f.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); sendOtp(); } });
+  });
+  var otpErr = document.getElementById('lg-otp-err');
+  var verifyBtn = document.getElementById('lg-otp-verify');
+  if (resend) { resend.addEventListener('click', function () { boxes.forEach(function (b) { b.value = ''; }); if (otpErr) otpErr.hidden = true; if (boxes[0]) boxes[0].focus(); }); }
 
-  // OTP box auto-advance / backspace
+  // OTP box auto-advance / backspace / paste
   boxes.forEach(function (box, i) {
     box.addEventListener('input', function () {
       box.value = box.value.replace(/\D/g, '').slice(0, 1);
+      if (otpErr) otpErr.hidden = true;
       if (box.value && boxes[i + 1]) { boxes[i + 1].focus(); }
     });
     box.addEventListener('keydown', function (e) {
       if (e.key === 'Backspace' && !box.value && boxes[i - 1]) { boxes[i - 1].focus(); }
+      if (e.key === 'Enter') { e.preventDefault(); verify(); }
+    });
+    box.addEventListener('paste', function (e) {
+      var digits = ((e.clipboardData || window.clipboardData).getData('text') || '').replace(/\D/g, '').slice(0, boxes.length - i);
+      if (!digits) return;
+      e.preventDefault();
+      digits.split('').forEach(function (d, k) { boxes[i + k].value = d; });
+      boxes[Math.min(i + digits.length, boxes.length - 1)].focus();
+      if (otpErr) otpErr.hidden = true;
     });
   });
+
+  // Verify: every box needs a digit (prototype — any 6 digits are accepted), then mark the
+  // member signed in and send them back to the page they came from (or their profile).
+  function verify() {
+    var empty = boxes.filter(function (b) { return !b.value; })[0];
+    if (empty) { if (otpErr) otpErr.hidden = false; empty.focus(); return; }
+    try { localStorage.setItem('ic-logged-in', '1'); localStorage.setItem('ic-role', 'Registered User'); } catch (e) {}
+    var ret = new URLSearchParams(location.search).get('return');
+    var dest = 'member-profile.html';
+    if (ret && ret.indexOf(location.origin) === 0 && !/\/(login|register)\.html([?#].*)?$/.test(ret)) dest = ret;
+    location.href = dest;
+  }
+  if (verifyBtn) verifyBtn.addEventListener('click', verify);
 })();
 </script>
 <script src="assets/js/site.js"></script>
