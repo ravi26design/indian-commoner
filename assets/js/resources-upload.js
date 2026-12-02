@@ -374,7 +374,7 @@
     if (!cfg.news && !file && !link) return showErr('Choose a file or paste a link.');
     if (link && !safeUrl(link)) return showErr('The link should start with http:// or https://');
     if (file && file.size > MAX_MB * 1048576) return showErr('That file is larger than ' + MAX_MB + ' MB.');
-    var isMod = role() === 'Moderator';           // a Moderator's own upload needs no second review
+    var isMod = role() === 'Moderator' || role() === 'Admin';   // a Moderator's (or Admin's) own upload needs no second review
     var item = {
       id: id, page: page, title: title, themes: themes, level: cfg.level ? f.level.value : '', link: link,
       news: !!cfg.news, blocks: blocks, date: cfg.news ? new Date().toISOString().slice(0, 7) : '', source: cfg.news ? f.source.value.trim() : '',

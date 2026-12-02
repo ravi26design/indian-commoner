@@ -120,7 +120,7 @@ document.addEventListener('DOMContentLoaded', function () {
   // Switched off for now: the account-menu shortcut to the Moderation queue (page and queue still work).
   var SHOW_MOD_LINK = false;
   var modLink = '';
-  if (SHOW_MOD_LINK && isLoggedIn() && currentRole() === 'Moderator') {
+  if (SHOW_MOD_LINK && isLoggedIn() && (currentRole() === 'Moderator' || currentRole() === 'Admin')) {
     var pending = 0;
     try { pending = JSON.parse(localStorage.getItem('ic_resource_submissions') || '[]').filter(function (i) { return i.status === 'pending'; }).length; } catch (e) {}
     modLink = '<a href="moderation.html"><span class="nd-ic"><i data-lucide="shield-check"></i></span><span class="nd-tx"><b>Moderation queue' +

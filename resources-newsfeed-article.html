@@ -197,7 +197,7 @@
         rec = JSON.parse(localStorage.getItem('ic_resource_submissions') || '[]').filter(function (i) { return i.id === subId; })[0] || null;
         role = localStorage.getItem('ic-role') || ''; logged = localStorage.getItem('ic-logged-in') === '1';
       } catch (e) {}
-      var allowed = rec && (rec.status === 'approved' || (logged && (role === 'Moderator' || rec.by === 'Priya Sharma')));
+      var allowed = rec && (rec.status === 'approved' || (logged && (role === 'Moderator' || role === 'Admin' || rec.by === 'Priya Sharma')));
       var body = document.querySelector('#art-body').parentNode;
       if (!allowed) {
         document.getElementById('art-title').textContent = 'Article not available';

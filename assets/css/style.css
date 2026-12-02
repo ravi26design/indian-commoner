@@ -3456,3 +3456,12 @@ footer.site .legal-link:hover{color:var(--green-d)}
 .ehero.col h1{max-width:none}
 @media(max-width:560px){.ehero.col .in{width:calc(100% - 2.3rem);padding:2.25rem 0 1.75rem}}
 .ehero.col.center h1{text-align:center}
+
+/* Login: "Sign in as" role selector (Member, CRP, Moderator, Admin), same look as the Mobile number / Email toggle */
+.lg-roles{display:grid;grid-template-columns:repeat(4,1fr);gap:.4rem;background:var(--chip);border:1px solid var(--line-2);border-radius:999px;padding:.28rem}
+.lg-role{display:inline-flex;align-items:center;justify-content:center;border:0;background:none;border-radius:999px;padding:.55rem .4rem;font:600 .9rem/1 var(--sans);color:var(--muted);cursor:pointer;white-space:nowrap}
+.lg-role.on{background:var(--white);color:var(--green-d);box-shadow:var(--shadow-card)}
+@media(max-width:520px){
+  .lg-roles{grid-template-columns:repeat(2,1fr);border-radius:1.4rem}
+  .lg-role{padding:.65rem .4rem}
+}

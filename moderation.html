@@ -196,7 +196,7 @@
   var role = ''; try { role = localStorage.getItem('ic-role') || ''; } catch (e) {}
   var logged = false; try { logged = localStorage.getItem('ic-logged-in') === '1'; } catch (e) {}
   var denied = document.getElementById('mod-denied'), main = document.getElementById('mod-main');
-  if (!logged || role !== 'Moderator') {
+  if (!logged || (role !== 'Moderator' && role !== 'Admin')) {
     denied.hidden = false;
     denied.querySelector('a').href = 'login.html?return=' + encodeURIComponent(location.href);
     return;

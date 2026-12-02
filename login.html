@@ -55,6 +55,15 @@
           <input id="lg-email" type="email" inputmode="email" placeholder="you@example.com" autocomplete="email">
         </div>
       </div>
+      <div class="lgf lg-roles-wrap">
+        <label id="lg-role-l">Sign in as</label>
+        <div class="lg-roles" role="group" aria-labelledby="lg-role-l">
+          <button type="button" class="lg-role on" data-role="Member" aria-pressed="true">Member</button>
+          <button type="button" class="lg-role" data-role="CRP" aria-pressed="false">CRP</button>
+          <button type="button" class="lg-role" data-role="Moderator" aria-pressed="false">Moderator</button>
+          <button type="button" class="lg-role" data-role="Admin" aria-pressed="false">Admin</button>
+        </div>
+      </div>
       <button type="button" class="btn btn-primary block lg-btn" id="lg-send-otp">Send OTP</button>
 
       <div id="lg-otp-step" hidden>
@@ -96,6 +105,15 @@
   var fEmail = document.getElementById('lg-f-email');
   var sub = document.getElementById('lg-sub');
   var method = 'mobile';
+  // Sign in as: Member, CRP, Moderator or Admin (display-only in this prototype, like the rest of the sign-in)
+  var role = 'Member';
+  var roleBtns = Array.prototype.slice.call(document.querySelectorAll('.lg-role'));
+  roleBtns.forEach(function (b) {
+    b.addEventListener('click', function () {
+      role = b.getAttribute('data-role');
+      roleBtns.forEach(function (x) { var on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+    });
+  });
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.lg-method'));
   tabs.forEach(function (t) {
     t.addEventListener('click', function () {
@@ -156,9 +174,9 @@
   function verify() {
     var empty = boxes.filter(function (b) { return !b.value; })[0];
     if (empty) { if (otpErr) otpErr.hidden = false; empty.focus(); return; }
-    try { localStorage.setItem('ic-logged-in', '1'); localStorage.setItem('ic-role', 'Registered User'); } catch (e) {}
+    try { localStorage.setItem('ic-logged-in', '1'); localStorage.setItem('ic-role', role); } catch (e) {}
     var ret = new URLSearchParams(location.search).get('return');
-    var dest = 'member-profile.html';
+    var dest = role === 'Moderator' ? 'moderation.html' : 'member-profile.html';
     if (ret && ret.indexOf(location.origin) === 0 && !/\/(login|register)\.html([?#].*)?$/.test(ret)) dest = ret;
     location.href = dest;
   }

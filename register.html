@@ -279,7 +279,7 @@
   verifyBtn.addEventListener('click', function () {
     var first = active.filter(function (g) { return !filled(g); })[0];
     if (first) { otpErr.hidden = false; first.boxes[0].focus(); return; }
-    try { localStorage.setItem('ic-logged-in', '1'); localStorage.setItem('ic-role', 'Registered User'); } catch (e) {}
+    try { localStorage.setItem('ic-logged-in', '1'); localStorage.setItem('ic-role', 'Member'); } catch (e) {}
     document.getElementById('rg-done-name').textContent = fname.value.trim();
     otpStep.hidden = true; doneBox.hidden = false;
     if (window.lucide) lucide.createIcons();
