@@ -59,7 +59,6 @@
         <label id="lg-role-l">Sign in as</label>
         <div class="lg-roles" role="group" aria-labelledby="lg-role-l">
           <button type="button" class="lg-role on" data-role="Member" aria-pressed="true">Member</button>
-          <button type="button" class="lg-role" data-role="CRP" aria-pressed="false">CRP</button>
           <button type="button" class="lg-role" data-role="Moderator" aria-pressed="false">Moderator</button>
           <button type="button" class="lg-role" data-role="Admin" aria-pressed="false">Admin</button>
         </div>
@@ -105,7 +104,7 @@
   var fEmail = document.getElementById('lg-f-email');
   var sub = document.getElementById('lg-sub');
   var method = 'mobile';
-  // Sign in as: Member, CRP, Moderator or Admin (display-only in this prototype, like the rest of the sign-in)
+  // Sign in as: Member, Moderator or Admin (display-only in this prototype, like the rest of the sign-in)
   var role = 'Member';
   var roleBtns = Array.prototype.slice.call(document.querySelectorAll('.lg-role'));
   roleBtns.forEach(function (b) {

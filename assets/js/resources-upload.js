@@ -33,6 +33,8 @@
   function safeUrl(u) { return /^https?:\/\/\S+$/i.test(u || '') ? u : ''; }
   function role() { try { return localStorage.getItem('ic-role') || ''; } catch (e) { return ''; } }
   function loggedIn() { try { return localStorage.getItem('ic-logged-in') === '1'; } catch (e) { return false; } }
+  // Uploading is for Moderators and Admins only; everyone else just sees the approved items.
+  function canUpload() { var r = role(); return loggedIn() && (r === 'Moderator' || r === 'Admin'); }
 
   // ---- storage: records in localStorage, file bytes in IndexedDB -------------
   function getItems() { try { return JSON.parse(localStorage.getItem(STORE) || '[]'); } catch (e) { return []; } }
@@ -161,7 +163,7 @@
   btn.type = 'button';
   btn.className = 'btn btn-primary sm up-btn';
   btn.innerHTML = '<i data-lucide="upload"></i> ' + esc(cfg.cta);
-  head.appendChild(btn);
+  if (canUpload()) head.appendChild(btn);
 
   function makeSection(title, note) {
     var s = document.createElement('section');
